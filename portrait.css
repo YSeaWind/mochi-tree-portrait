@@ -1,0 +1,73 @@
+#portraitIntroButton {
+  position: fixed;
+  z-index: 72;
+  top: max(18px, env(safe-area-inset-top));
+  left: clamp(16px, 2.6vw, 30px);
+}
+
+#portraitIntroButton,
+.portrait-dialog button {
+  padding: 9px 15px;
+  border: 1px solid #e6cfa357;
+  border-radius: 999px;
+  background: #171a1d;
+  color: #fff0d8;
+  font: 500 13px/1.3 var(--font-sans, system-ui);
+  cursor: pointer;
+}
+
+#introCardCurtain.unsealing #portraitIntroButton,
+#introCardCurtain.hidden #portraitIntroButton {
+  visibility: hidden;
+}
+
+.portrait-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(430px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(16px, 4vw, 28px);
+  overflow: auto;
+  color: #f5eedf;
+  background: #1b1b20;
+  border: 1px solid #cba87978;
+  border-radius: 22px;
+  box-shadow: 0 20px 90px #0009;
+  font: 14px/1.55 var(--font-sans, system-ui);
+}
+
+.portrait-dialog::backdrop { background: #09080dc9; }
+.portrait-dialog h2 { margin: 0 42px 6px 0; font-size: 23px; }
+.portrait-dialog p { margin: 0 0 12px; }
+.portrait-dialog [data-portrait-close] { position: absolute; top: 16px; right: 16px; }
+.portrait-dialog button:focus-visible,
+#portraitIntroButton:focus-visible { outline: 2px solid #ffd88f; outline-offset: 3px; }
+.portrait-dialog button:hover:not(:disabled),
+#portraitIntroButton:hover { border-color: #ffdda5; }
+.portrait-dialog button:disabled { opacity: 0.45; cursor: default; }
+.portrait-dialog [data-portrait-apply] { background: #edd29e; color: #241c14; font-weight: 700; }
+.portrait-dialog .portrait-tip { color: #cec4b5; }
+.portrait-dialog .portrait-status { min-height: 1.55em; color: #f7dda9; }
+.portrait-dialog .portrait-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.portrait-dialog canvas {
+  display: block;
+  width: 100%;
+  height: min(230px, 33dvh);
+  object-fit: contain;
+  margin: 12px 0;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at 50% 40%, #44404a, #25242a 70%);
+}
+.portrait-dialog [hidden] { display: none; }
+
+#portraitTreeButton:focus-visible { outline: 2px solid #ffd88f; outline-offset: 3px; }
+
+@media (max-width: 940px) {
+  body #topRightIcons {
+    top: calc(max(10px, env(safe-area-inset-top)) + 58px);
+    max-width: calc(100vw - 28px);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
